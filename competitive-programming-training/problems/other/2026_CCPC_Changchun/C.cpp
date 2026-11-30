@@ -3,7 +3,14 @@ using namespace std;
 
 using i64 = long long;
 
-void solve() {}
+const int N=200010;
+int n,k;
+int a[N<<1];
+void solve()
+{
+    cin>>n>>k;
+    for(int i=1;i<=n;i++)cin>>a[i],a[n+i]=a[i];
+}
 
 int main()
 {
