@@ -21,8 +21,8 @@ void insert(string& s)
         int digit = Digit(s[i]);
         if (!trie[p][digit]) trie[p][digit] = ++tot;
         p = trie[p][digit];
-        cnt[p]++;
     }
+    cnt[p]++;
 }
 int search(string& s)
 {
