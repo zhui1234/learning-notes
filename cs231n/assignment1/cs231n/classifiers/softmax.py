@@ -53,7 +53,7 @@ def softmax_loss_naive(W, X, y, reg):
     # loss is being computed. As a result you may need to modify some of the    #
     # code above to compute the gradient.                                       #
     #############################################################################
-    dW = 1/num_train * X.T @ H + 2 * reg * W
+    dW =  X.T @ H / num_train+ 2 * reg * W
 
     return loss, dW
 
@@ -74,8 +74,11 @@ def softmax_loss_vectorized(W, X, y, reg):
     # Implement a vectorized version of the softmax loss, storing the           #
     # result in loss.                                                           #
     #############################################################################
-
-
+    num_train = X.shape[0]
+    scores = X @ W
+    scores = np.exp(scores-np.max(scores,axis=1,keepdims=1))
+    probs = scores / np.sum(scores,axis=1,keepdims=1)
+    loss = -np.log(probs[np.arange(num_train),y]).mean() + reg * np.sum(W*W)
     #############################################################################
     # TODO:                                                                     #
     # Implement a vectorized version of the gradient for the softmax            #
@@ -85,6 +88,9 @@ def softmax_loss_vectorized(W, X, y, reg):
     # to reuse some of the intermediate values that you used to compute the     #
     # loss.                                                                     #
     #############################################################################
-
+    dscores = probs.copy()
+    dscores[np.arange(num_train),y]-=1
+    dscores /= num_train
+    dW = X.T @ dscores + 2 * reg *W
 
     return loss, dW
