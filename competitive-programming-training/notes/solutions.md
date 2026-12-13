@@ -952,3 +952,54 @@ dp的优化和sqrt精度处理
 1. dp的优化（超时）
 2. 数组的规模上界估计错误（段错误）
 3. 未能处理好sqrt的精度问题（段错误）
+
+# codeforces_1140_Div3_F. Monkey Jumps
+
+- 标签：`bfs` `排序` `指针`
+- 状态：赛后补题
+- 日期:2026-12-12
+- 代码:[本地代码](../problems/codeforces/1140_Div3/F.cpp)
+
+## 题意
+
+There are $n$ branches in the Monkey Kingdom, numbered from $1$ to $n$. The height of the $i$\-th branch is $h_i$.
+
+There is also the Monkey Code, which contains pairs of branches between which direct jumps are allowed. If the pair $(u, v)$ is present in the code, then the monkey may jump directly both from branch $u$ to branch $v$ and from branch $v$ to branch $u$. For example, if the pair $(2,5)$ is in the code, then the jumps $2 \rightarrow 5$ and $5 \rightarrow 2$ are both allowed.
+
+Initially, the monkey is on branch $S$. It may jump only in the following ways.
+
+1.  Regular jump.
+
+    If the pair $(u,v)$ is in the code and $h_u \ge h_v$, then the monkey may jump from branch $u$ to branch $v$.
+
+2.  Jump using the branch's elasticity.
+
+    Suppose the pairs $(u,v)$ and $(v,k)$ are both present in the code. Then the monkey may jump directly from branch $u$ to branch $k$, using branch $v$ as a springboard, provided that $h_u \ge h_v$ and $h_k - h_u \le h_u - h_v$. For example, if $h_u = 10$ and $h_v = 7$, then the height difference is $3$. Therefore, the monkey can jump only to a branch $k$ whose height does not exceed $13$.
+
+
+For every branch, determine the **minimum number of jumps** required to reach it from branch $S$. If a branch cannot be reached, output $-1$ for that branch.
+
+## 思路
+
+1. bfs从S开始搜索，对于每个v再找k
+2. 预处理u-k的路径，再bfs
+
+### 思考路径
+
+1. 思路1中有重复枚举，最坏时间复杂度O(n^2)
+2. 思路2中最坏空间复杂度O(n^2)
+3. 我们需要不显式建边，也不重复枚举大量邻居的方法。
+考虑弹板v，h[k]-h[u]<=h[u]-h[v]即h[k]<=2*h[u]-h[v]，把k按h从小到大排序，记录每次可以到达的节点p[v]，下次只需要从p[v]+1进行修改
+
+### 问题核心
+
+利用单调性和bfs第一次搜到即为最短路的特性优化
+
+### 解法整理
+
+当 BFS 的隐式邻接边数量过大，而可达节点构成某种有序区间时，尝试维护尚未处理的区间，利用 BFS 的最短路性质消除重复搜索。
+
+### 时空复杂度
+
+- 时间复杂度：O(n+mlogn)
+- 空间复杂度：O(n+m)
