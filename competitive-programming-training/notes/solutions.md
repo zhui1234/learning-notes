@@ -995,3 +995,27 @@ For every branch, determine the **minimum number of jumps** required to reach it
 
 - 时间复杂度：O(n+mlogn)
 - 空间复杂度：O(n+m)
+
+# school_2026_round10_E. 概率控制
+
+- 标签：`组合数学`
+- 状态：赛后补题
+- 日期:2026-12-16
+- 代码:[本地代码](../problems/school/2026_round10/E.cpp)
+
+## 题意
+
+给出n,m,a,b,要求序列每连续a个数中恰好有b个1，已知序列前m个数字，求长度为n的序列种数
+
+## 思路
+
+### 思考路径
+（分点逐步推进，关键观察 → 算法 → 为什么成立。）
+
+### 问题核心
+
+### 解法整理
+
+## 错误与卡点
+
+1. 对于恰好条件，只判断了1的个数不超过b，而没有判断0的个数不超过a-b
