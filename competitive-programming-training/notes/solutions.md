@@ -1010,11 +1010,12 @@ For every branch, determine the **minimum number of jumps** required to reach it
 ## 思路
 
 ### 思考路径
-（分点逐步推进，关键观察 → 算法 → 为什么成立。）
+
+1. 对于一段长度为a的序列，已知有num个1，有a-m个空位，那么方案数为C(a-m,b-num)
 
 ### 问题核心
 
-### 解法整理
+1. 当确定前a个数字后，整个序列实际上是长度为a的序列的循环
 
 ## 错误与卡点
 
