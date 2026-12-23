@@ -716,7 +716,13 @@ def softmax_loss(x, y):
     ###########################################################################
     # TODO: Copy over your solution from A1.
     ###########################################################################
-
+    num_train = x.shape[0]
+    x_exp = np.exp(x-np.max(x,axis=1,keepdims=1))
+    probs = x_exp / np.sum(x_exp,axis=1,keepdims=1)
+    loss = -np.log(probs[np.arange(num_train),y]).mean()
+    dx = probs.copy()
+    dx[np.arange(num_train),y] -= 1
+    dx /= num_train
     ###########################################################################
     #                             END OF YOUR CODE                            #
     ###########################################################################
