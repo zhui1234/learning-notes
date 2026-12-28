@@ -111,6 +111,8 @@ class TwoLayerNet(object):
         loss = loss + 0.5 * self.reg * (np.sum(self.params['W1'] ** 2) + np.sum(self.params['W2'] ** 2))
         dh, grads['W2'], grads['b2'] = affine_backward(dscores, cache2)
         dx, grads['W1'], grads['b1'] = affine_relu_backward(dh,cache1)
+        grads['W2'] += self.reg * self.params['W2']
+        grads['W1'] += self.reg * self.params['W1']
         ############################################################################
         #                             END OF YOUR CODE                             #
         ############################################################################
@@ -204,7 +206,13 @@ class FullyConnectedNet(object):
         # beta2, etc. Scale parameters should be initialized to ones and shift     #
         # parameters should be initialized to zeros.                               #
         ############################################################################
-
+        dims = [input_dim] + hidden_dims + [num_classes]
+        for i in range(self.num_layers):
+           best_weight_scale = np.sqrt(2.0 / dims[i])
+           W = np.random.normal(0, best_weight_scale, (dims[i], dims[i+1]))
+           b = np.zeros(dims[i+1])
+           self.params['W' + str(i+1)] = W.astype(dtype)
+           self.params['b' + str(i+1)] = b.astype(dtype)
         ############################################################################
         #                             END OF YOUR CODE                             #
         ############################################################################
@@ -274,7 +282,14 @@ class FullyConnectedNet(object):
         # self.bn_params[1] to the forward pass for the second batch normalization #
         # layer, etc.                                                              #
         ############################################################################
-
+        hidden_layers = [X]
+        caches = []
+        for i in range(self.num_layers-1):
+            hidden_layer, cache = affine_relu_forward(hidden_layers[-1], self.params['W' + str(i+1)], self.params['b' + str(i+1)])
+            hidden_layers.append(hidden_layer)
+            caches.append(cache)
+        scores, cache = affine_forward(hidden_layers[-1], self.params['W'+str(self.num_layers)], self.params['b'+str(self.num_layers)])
+        caches.append(cache)
         ############################################################################
         #                             END OF YOUR CODE                             #
         ############################################################################
@@ -297,7 +312,13 @@ class FullyConnectedNet(object):
         # automated tests, make sure that your L2 regularization includes a factor #
         # of 0.5 to simplify the expression for the gradient.                      #
         ############################################################################
-
+        loss, dscores = softmax_loss(scores,y)
+        loss = loss + 0.5 * self.reg * np.sum([np.sum(self.params['W'+str(i+1)]**2) for i in range(self.num_layers)])
+        dh, grads['W' + str(self.num_layers)], grads['b' + str(self.num_layers)] = affine_backward(dscores, caches.pop())
+        grads['W' + str(self.num_layers)] += self.reg * self.params['W' + str(self.num_layers)]
+        for i in range(self.num_layers-1, 0, -1):
+            dh, grads['W' + str(i)], grads['b' + str(i)] = affine_relu_backward(dh, caches.pop())
+            grads['W' + str(i)] += self.reg * self.params['W' + str(i)]
         ############################################################################
         #                             END OF YOUR CODE                             #
         ############################################################################
